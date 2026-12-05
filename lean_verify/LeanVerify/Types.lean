@@ -1,12 +1,9 @@
+-- Grounded in hashkey-dex-ai (contracts/HKDEXProtocol.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def hashkey_dex_aiUnitCostWei : Nat := 100000
+def hashkey_dex_aiMaxCap : Nat := 10000
+def hashkey_dex_aiDecimals : Nat := 9
+inductive HashkeyDexAiErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
